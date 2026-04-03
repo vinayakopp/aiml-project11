@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Spam Detector</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            width: 350px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 90%;
+            height: 100px;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            box-shadow: 0 0 10px #22c55e;
+            transform: scale(1.02);
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #16a34a;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .fade {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📧 AI Spam Detector</h1>
+
+    <textarea id="message" placeholder="Enter your message..."></textarea><br>
+    <button onclick="checkSpam()">Check</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkSpam() {
+    let text = document.getElementById("message").value.toLowerCase();
+
+    let spamWords = ["free", "win", "money", "offer", "click", "urgent", "prize"];
+    let score = 0;
+
+    spamWords.forEach(word => {
+        if (text.includes(word)) {
+            score++;
+        }
+    });
+
+    let result = document.getElementById("result");
+
+    result.classList.remove("fade");
+    void result.offsetWidth; // restart animation
+    result.classList.add("fade");
+
+    if (score >= 2) {
+        result.innerHTML = "❌ SPAM MESSAGE";
+        result.style.color = "#ef4444";
+    } else {
+        result.innerHTML = "✅ NOT SPAM";
+        result.style.color = "#22c55e";
+    }
+}
+</script>
+
+</body>
+</html>
